@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Bundled binaries (user runs prepare_usb.py to generate)
+dist/
+7z.exe
+7z.dll
+
+# Data
+data/
+
+# Logs
+*.log
