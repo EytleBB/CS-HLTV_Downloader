@@ -1,3 +1,7 @@
+# Proxy for restricted networks (e.g. "http://127.0.0.1:7897")
+# Also reads HTTPS_PROXY / HTTP_PROXY / ALL_PROXY env vars as fallback
+proxy: ""
+
 target_demos: 1000
 cutoff_days: 400
 
