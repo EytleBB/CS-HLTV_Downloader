@@ -34,7 +34,11 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
+import functools
+
 import yaml
+
+print = functools.partial(print, flush=True)  # type: ignore[assignment]
 
 from hltv.manifest import log_failure
 from hltv.parser import get_map_from_dem_filename, parse_match_page, parse_results_page
@@ -79,7 +83,7 @@ def run(cfg: dict, dry_run: bool = False) -> None:
     processed_dir = Path(out_cfg["processed_dir"])
     processed_dir.mkdir(parents=True, exist_ok=True)
 
-    scraper = HLTVScraper(rate_cfg)
+    scraper = HLTVScraper(rate_cfg, proxy=cfg.get("proxy"))
     # Track at (match_id, map_name) level so partial BO3/BO5 can resume
     seen_demos = _seen_demos_from_parquets(processed_dir)  # set of "matchid_mapname"
     # visited_matches: only tracks matches visited THIS run to avoid duplicate requests
@@ -144,6 +148,7 @@ def run(cfg: dict, dry_run: bool = False) -> None:
             try:
                 match_html = scraper.get(match["url"])
             except Exception as e:
+                print(f"    [error] match page failed: {e}")
                 log_failure(out_cfg["failed_log"], match_id, f"match page: {e}")
                 failed_count += 1
                 continue
